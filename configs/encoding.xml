@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<EncodingOptions xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <!-- CPU & Threading - Unlimited for fast transcoding -->
+  <EncodingThreadCount>-1</EncodingThreadCount>
+  <TranscodingTempPath>/var/cache/jellyfin/transcodes</TranscodingTempPath>
+
+  <!-- Audio Settings -->
+  <FallbackFontPath />
+  <EnableFallbackFont>false</EnableFallbackFont>
+  <EnableAudioVbr>false</EnableAudioVbr>
+  <DownMixAudioBoost>2</DownMixAudioBoost>
+  <DownMixStereoAlgorithm>None</DownMixStereoAlgorithm>
+
+  <!-- Cache Management - CRITICAL FOR STABILITY -->
+  <MaxMuxingQueueSize>1024</MaxMuxingQueueSize>
+  <EnableThrottling>true</EnableThrottling>
+  <ThrottleDelaySeconds>180</ThrottleDelaySeconds>
+  <EnableSegmentDeletion>true</EnableSegmentDeletion>
+  <SegmentKeepSeconds>300</SegmentKeepSeconds>
+
+  <!-- Hardware Acceleration - Intel Quick Sync Video -->
+  <HardwareAccelerationType>qsv</HardwareAccelerationType>
+  <EncoderAppPathDisplay>/usr/lib/jellyfin-ffmpeg/ffmpeg</EncoderAppPathDisplay>
+  <VaapiDevice>/dev/dri/renderD128</VaapiDevice>
+  <QsvDevice>/dev/dri/renderD128</QsvDevice>
+
+  <!-- Tonemapping Settings -->
+  <EnableTonemapping>false</EnableTonemapping>
+  <EnableVppTonemapping>false</EnableVppTonemapping>
+  <EnableVideoToolboxTonemapping>false</EnableVideoToolboxTonemapping>
+  <TonemappingAlgorithm>bt2390</TonemappingAlgorithm>
+  <TonemappingMode>auto</TonemappingMode>
+  <TonemappingRange>auto</TonemappingRange>
+  <TonemappingDesat>0</TonemappingDesat>
+  <TonemappingPeak>100</TonemappingPeak>
+  <TonemappingParam>0</TonemappingParam>
+  <VppTonemappingBrightness>16</VppTonemappingBrightness>
+  <VppTonemappingContrast>1</VppTonemappingContrast>
+
+  <!-- Encoding Quality -->
+  <H264Crf>23</H264Crf>
+  <H265Crf>28</H265Crf>
+  <EncoderPreset>auto</EncoderPreset>
+
+  <!-- Deinterlacing -->
+  <DeinterlaceDoubleRate>false</DeinterlaceDoubleRate>
+  <DeinterlaceMethod>yadif</DeinterlaceMethod>
+
+  <!-- Color Depth Support -->
+  <EnableDecodingColorDepth10Hevc>true</EnableDecodingColorDepth10Hevc>
+  <EnableDecodingColorDepth10Vp9>true</EnableDecodingColorDepth10Vp9>
+  <EnableDecodingColorDepth10HevcRext>true</EnableDecodingColorDepth10HevcRext>
+  <EnableDecodingColorDepth12HevcRext>true</EnableDecodingColorDepth12HevcRext>
+
+  <!-- Hardware Decoder Settings -->
+  <EnableEnhancedNvdecDecoder>true</EnableEnhancedNvdecDecoder>
+  <PreferSystemNativeHwDecoder>true</PreferSystemNativeHwDecoder>
+
+  <!-- Intel Low Power Mode - Efficient encoding for N100 -->
+  <EnableIntelLowPowerH264HwEncoder>true</EnableIntelLowPowerH264HwEncoder>
+  <EnableIntelLowPowerHevcHwEncoder>true</EnableIntelLowPowerHevcHwEncoder>
+
+  <!-- Hardware Encoding -->
+  <EnableHardwareEncoding>true</EnableHardwareEncoding>
+  <AllowHevcEncoding>true</AllowHevcEncoding>
+  <AllowAv1Encoding>false</AllowAv1Encoding>
+
+  <!-- Subtitle Extraction - CRITICAL FOR MULTI-DEVICE PLAYBACK -->
+  <EnableSubtitleExtraction>true</EnableSubtitleExtraction>
+  <SubtitleBurnInMode>OnlyImageFormats</SubtitleBurnInMode>
+
+  <!-- Hardware Decoding Codecs - ESSENTIAL FOR MODERN CONTENT -->
+  <HardwareDecodingCodecs>
+    <string>h264</string>
+    <string>vc1</string>
+    <string>hevc</string>  <!-- HEVC/H.265 support -->
+    <string>vp9</string>   <!-- VP9 support -->
+    <string>av1</string>   <!-- AV1 decode only -->
+  </HardwareDecodingCodecs>
+
+  <!-- Keyframe Extraction -->
+  <AllowOnDemandMetadataBasedKeyframeExtractionForExtensions>
+    <string>mkv</string>
+  </AllowOnDemandMetadataBasedKeyframeExtractionForExtensions>
+</EncodingOptions>
