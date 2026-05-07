@@ -1,6 +1,6 @@
 # My Jellyfin Optimization Experience on Intel N100
 
-> How I fixed playback issues across all devices and optimized Jellyfin on Proxmox LXC with Intel N100
+> How I fixed playback issues across all devices and optimized Jellyfin on Proxmox LXC with Intel N100 (FireBat T8 Pro)
 
 ## 📊 My Results
 
